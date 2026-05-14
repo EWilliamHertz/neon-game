@@ -1,0 +1,41 @@
+<!-- public/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Cloud Shell Clicker</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background: #1a1a1a; color: #fff; }
+        #score { font-size: 4rem; margin-bottom: 20px; color: #00e5ff; }
+        button { padding: 15px 30px; font-size: 1.5rem; cursor: pointer; background: #00e5ff; border: none; border-radius: 8px; font-weight: bold; transition: transform 0.1s; }
+        button:active { transform: scale(0.95); }
+    </style>
+</head>
+<body>
+    <h1>Global Clicker Game</h1>
+    <div id="score">Loading...</div>
+    <button id="clickBtn">CLICK ME!</button>
+
+    <script>
+        const scoreDisplay = document.getElementById('score');
+        const clickBtn = document.getElementById('clickBtn');
+
+        // Fetch initial score
+        async function fetchScore() {
+            const res = await fetch('/api/score');
+            const data = await res.json();
+            scoreDisplay.innerText = data.score;
+        }
+
+        // Send click to server
+        clickBtn.addEventListener('click', async () => {
+            const res = await fetch('/api/click', { method: 'POST' });
+            const data = await res.json();
+            scoreDisplay.innerText = data.score;
+        });
+
+        fetchScore();
+    </script>
+</body>
+</html>

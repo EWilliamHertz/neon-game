@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+body {
+  background-color: #111827; 
+  color: #ffffff;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  user-select: none;
+}
+
+/* Float Up Click */
+@keyframes floatUp {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-100px) scale(1.5); }
+}
+.animate-float {
+  animation: floatUp 0.8s ease-out forwards;
+  pointer-events: none;
+}
+
+/* Guaranteed visible auto-tick animation */
+@keyframes floatUpAuto {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-100px); }
+}
+.animate-float-auto {
+  animation: floatUpAuto 1.2s ease-out forwards;
+  pointer-events: none;
+}
+
+/* Screen Shake */
+@keyframes shake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-4px, 3px) rotate(-1deg); }
+  40% { transform: translate(4px, -3px) rotate(1deg); }
+  60% { transform: translate(-3px, -3px) rotate(-1deg); }
+  80% { transform: translate(3px, 3px) rotate(1deg); }
+}
+.animate-shake {
+  animation: shake 0.2s cubic-bezier(.36,.07,.19,.97) both;
+}
